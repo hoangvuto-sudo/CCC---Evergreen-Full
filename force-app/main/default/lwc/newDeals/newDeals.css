@@ -1,0 +1,62 @@
+:host {
+    display: block;
+    background-color: #fafaf9;
+}
+
+.slds-box:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+lightning-record-edit-form.deal-form {
+    margin-top: 0.75rem;
+}
+
+lightning-record-edit-form lightning-input-field {
+    display: block;
+}
+
+lightning-record-edit-form .slds-button {
+    display: none !important;
+}
+
+lightning-record-edit-form footer {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .slds-grid.slds-grid_align-end {
+        justify-content: center;
+    }
+    
+    .slds-grid.slds-grid_align-end lightning-button {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .slds-grid.slds-grid_align-end {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .slds-grid.slds-grid_align-end lightning-button {
+        width: 100%;
+        max-width: none;
+        margin-left: 0 !important;
+        margin-bottom: 0.5rem;
+    }
+    
+    .slds-grid.slds-grid_align-end lightning-button:last-child {
+        margin-bottom: 0;
+    }
+}
+
+lightning-icon[variant="success"] {
+    color: #2e844a;
+}
+
+lightning-icon[variant="error"] {
+    color: #c23934;
+}

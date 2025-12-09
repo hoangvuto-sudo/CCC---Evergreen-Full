@@ -1,0 +1,7 @@
+<aura:documentation>
+	<aura:description>
+		Aura wrapper component for newDeals LWC to enable overriding standard "New" buttons.
+		This component wraps the newDeals Lightning Web Component and provides the interface
+		needed to replace standard Salesforce actions.
+	</aura:description>
+</aura:documentation>

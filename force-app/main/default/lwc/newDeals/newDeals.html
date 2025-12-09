@@ -1,0 +1,170 @@
+<template>
+  <div class="slds-p-around_medium" style="background-color: #fff">
+    <lightning-card title="New Deals" icon-name="standard:opportunity">
+      <div slot="actions">
+        <template if:true={canAddAnother}>
+          <lightning-button
+            variant="neutral"
+            label="Add Deal"
+            title="Add Deal"
+            onclick={handleAddAnother}
+            icon-name="utility:add"
+          >
+          </lightning-button>
+        </template>
+      </div>
+
+      <div class="slds-p-around_medium">
+        <template if:true={isLoading}>
+          <div class="slds-align_absolute-center slds-p-around_xx-large">
+            <lightning-spinner
+              alternative-text="Creating deals..."
+              size="large"
+            ></lightning-spinner>
+          </div>
+        </template>
+
+        <template if:false={isLoading}>
+          <div class="slds-m-bottom_large">
+            <template
+              for:each={visibleDealRecords}
+              for:item="record"
+              for:index="index"
+            >
+              <div
+                key={record.id}
+                class="slds-box slds-m-bottom_medium slds-p-around_medium"
+              >
+                <template if:true={record.showRemoveButton}>
+                  <div class="slds-grid slds-grid_align-end slds-m-bottom_small">
+                    <lightning-button-icon
+                      icon-name="utility:delete"
+                      alternative-text="Remove Deal"
+                      title="Remove Deal"
+                      onclick={handleRemoveDeal}
+                      data-record-index={record.id}
+                      variant="bare"
+                      size="small"
+                    >
+                    </lightning-button-icon>
+                  </div>
+                </template>
+
+                <template if:true={record.hasError}>
+                  <div class="slds-m-bottom_small">
+                    <lightning-icon
+                      icon-name="utility:error"
+                      size="x-small"
+                      variant="error"
+                      title="Creation Failed"
+                    >
+                    </lightning-icon>
+                    <span class="slds-m-left_x-small slds-text-color_error"
+                      >Creation Failed</span
+                    >
+                  </div>
+                </template>
+
+                <template if:false={record.isCreated}>
+                  <lightning-record-edit-form
+                    object-api-name={dealObjectApiName}
+                    class="deal-form"
+                    data-record-index={record.id}
+                  >
+                    <lightning-input-field
+                      field-name="Name"
+                      variant="label-stacked"
+                      required
+                      class="slds-m-bottom_small"
+                    >
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                      field-name="practifi__AUM__c"
+                      variant="label-stacked"
+                      class="slds-m-bottom_small"
+                    >
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                      field-name="Source__c"
+                      variant="label-stacked"
+                      class="slds-m-bottom_small"
+                    >
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                      field-name="practifi__Stage__c"
+                      variant="label-stacked"
+                      required
+                      class="slds-m-bottom_small"
+                    >
+                    </lightning-input-field>
+
+                    <template if:true={isStandaloneMode}>
+                      <lightning-input-field
+                        field-name="practifi__Person__c"
+                        variant="label-stacked"
+                        required
+                        class="slds-m-bottom_small"
+                      >
+                      </lightning-input-field>
+
+                      <lightning-input-field
+                        field-name="practifi__Entity__c"
+                        variant="label-stacked"
+                        required
+                        class="slds-m-bottom_small"
+                      >
+                      </lightning-input-field>
+                    </template>
+                  </lightning-record-edit-form>
+                </template>
+
+                <template if:true={record.isCreated}>
+                  <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                    <div></div>
+                    <lightning-button
+                      variant="neutral"
+                      label="View Record"
+                      title="View Deal Record"
+                      onclick={handleNavigateToRecord}
+                      data-record-id={record.createdRecordId}
+                      icon-name="utility:new_window"
+                      icon-position="right"
+                      size="small">
+                    </lightning-button>
+                  </div>
+                  
+                  <lightning-record-form
+                    object-api-name={dealObjectApiName}
+                    record-id={record.createdRecordId}
+                    fields={dealFields}
+                    mode="readonly"
+                    density="compact">
+                  </lightning-record-form>
+                </template>
+              </div>
+            </template>
+          </div>
+
+          <template if:true={showSaveFooter}>
+            <div
+              class="slds-grid slds-grid_align-end slds-wrap slds-p-top_medium slds-border_top"
+            >
+              <lightning-button
+                variant="brand"
+                label="Save"
+                title="Save"
+                onclick={handleSaveDeals}
+                disabled={isSaveDisabled}
+                class="slds-m-left_x-small"
+              >
+              </lightning-button>
+            </div>
+          </template>
+        </template>
+      </div>
+    </lightning-card>
+  </div>
+</template>
